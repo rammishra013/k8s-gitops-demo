@@ -1,0 +1,22 @@
+backend:
+  image: rammishra013/sample-backend
+  tag: "latest"
+  replicas: 2
+  port: 5000
+
+frontend:
+  image: rammishra013/sample-frontend
+  tag: "latest"
+  replicas: 2
+  port: 80
+
+postgres:
+  image: postgres:16-alpine
+  storageSize: 2Gi
+  user: "admin"
+  password: "supersecretpassword"
+  dbName: "appdb"
+
+ingress:
+  enabled: true
+  className: nginx

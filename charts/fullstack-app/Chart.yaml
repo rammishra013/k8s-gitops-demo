@@ -1,0 +1,6 @@
+apiVersion: v2
+name: fullstack-app
+description: Helm chart for Full-Stack Node.js, Nginx & PostgreSQL application
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
