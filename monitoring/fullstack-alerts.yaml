@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: fullstack-app-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus-stack
+spec:
+  groups:
+    - name: fullstack-app.rules
+      rules:
+        - alert: FullstackBackendDown
+          expr: absent(kube_pod_status_ready{namespace="fullstack-gitops",pod=~"backend-.*",condition="true"} == 1)
+          for: 30s
+          labels:
+            severity: critical
+          annotations:
+            summary: "Full-Stack Backend pods are down!"
+            description: "No ready backend pods detected in namespace fullstack-gitops for over 30 seconds."

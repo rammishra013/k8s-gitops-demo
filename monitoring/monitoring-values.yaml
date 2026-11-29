@@ -1,0 +1,52 @@
+grafana:
+  service:
+    type: ClusterIP
+
+  adminPassword: "Admin@Admin"
+
+  grafana.ini:
+    server:
+      root_url: "http://20.207.86.209/grafana/"
+      serve_from_sub_path: true
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  readinessProbe:
+    httpGet:
+      path: /grafana/api/health
+      port: grafana
+
+  livenessProbe:
+    httpGet:
+      path: /grafana/healthz
+      port: grafana
+
+prometheus:
+  service:
+    type: ClusterIP
+
+  prometheusSpec:
+    retention: 2d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 150m
+        memory: 128Mi

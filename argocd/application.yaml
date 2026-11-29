@@ -3,21 +3,23 @@ kind: Application
 metadata:
   name: fullstack-app
   namespace: argocd
+
 spec:
   project: default
+
   source:
-    repoURL: https://github.com
+    repoURL: https://github.com/rammishra013/k8s-gitops-demo.git
     targetRevision: main
     path: charts/fullstack-app
-    helm:
-      valueFiles:
-        - values.yaml
+
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: fullstack-gitops
+
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+
     syncOptions:
       - CreateNamespace=true
