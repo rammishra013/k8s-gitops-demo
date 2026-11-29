@@ -4,7 +4,7 @@ metadata:
   name: backend
   namespace: fullstack-app
 spec:
-  replicas: 2                                    # Step 12: Multiple replicas for HA
+  replicas: 3                                    # Step 12: Multiple replicas for HA
   selector:
     matchLabels:
       app: backend
